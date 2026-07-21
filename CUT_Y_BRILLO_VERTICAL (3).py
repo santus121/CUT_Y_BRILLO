@@ -72,6 +72,12 @@ QPushButton#btn_mono {
 }
 QPushButton#btn_mono:hover   { background-color: #111827; }
 QPushButton#btn_mono:pressed { background-color: #030712; }
+QPushButton#btn_mono:checked {
+    background-color: #059669; color: #FFFFFF;
+}
+QPushButton#btn_mono:checked:hover {
+    background-color: #047857;
+}
 QProgressBar {
     border: none; border-radius: 6px; background: #E8ECF5;
     height: 14px; text-align: center; font-size: 8.5pt; color: #6B7799;
@@ -198,10 +204,11 @@ class AdjustWorker(QObject):
     terminado = pyqtSignal(str)
     error     = pyqtSignal(str)
 
-    def __init__(self, entrada, salida, brightness=1.0, contrast=1.0):
+    def __init__(self, entrada, salida, brightness=1.0, contrast=1.0, monochrome=False):
         super().__init__()
         self.entrada = entrada; self.salida = salida
         self.brightness = brightness; self.contrast = contrast
+        self.monochrome = monochrome
 
     def run(self):
         try:
@@ -214,6 +221,8 @@ class AdjustWorker(QObject):
                 page = doc_in.load_page(i)
                 pix  = page.get_pixmap(matrix=fitz.Matrix(2,2), alpha=False)
                 img  = enhance_pil(fitz_pixmap_to_pil(pix), self.brightness, self.contrast)
+                if self.monochrome:
+                    img = img.convert("L").point(lambda x: 255 if x > 128 else 0, "1").convert("RGB")
                 buf  = io.BytesIO(); img.save(buf, format="PNG")
                 rect = page.rect
                 n    = doc_out.new_page(width=rect.width, height=rect.height)
@@ -687,10 +696,11 @@ class MainWindow(QWidget):
         gl2.addWidget(sep)
         self.btn_mono = QPushButton("⬛  Convertir a Monocromo (negro puro)")
         self.btn_mono.setObjectName("btn_mono")
+        self.btn_mono.setCheckable(True)
         self.btn_mono.setToolTip(
-            "Convierte TODAS las páginas a negro puro (sin grises).\n"
-            "Se guardará un nuevo PDF al seleccionar destino.")
-        self.btn_mono.clicked.connect(self._guardar_mono)
+            "Activa la visualización en Monocromo (negro puro).\n"
+            "Podrá seguir manipulando el brillo/contraste y guardar con 'Guardar PDF ajustado'.")
+        self.btn_mono.clicked.connect(self._toggle_mono)
         gl2.addWidget(self.btn_mono)
 
         lay.addWidget(g2)
@@ -770,6 +780,13 @@ class MainWindow(QWidget):
         if 1 <= p <= self._aj_total_pag:
             self._aj_pag_actual = p; self._upd_pag(); self._preview_aj()
 
+    def _toggle_mono(self):
+        if self.btn_mono.isChecked():
+            self.btn_mono.setText("🟩  Monocromo (negro puro): ON")
+        else:
+            self.btn_mono.setText("⬛  Convertir a Monocromo (negro puro)")
+        self._preview_aj_auto()
+
     def _preview_aj_auto(self):
         """Previsualiza silenciosamente (sin warning) al mover sliders o al cargar."""
         if not self.archivo_pdf: return
@@ -780,6 +797,8 @@ class MainWindow(QWidget):
             img  = enhance_pil(fitz_pixmap_to_pil(pix),
                                 self.slider_bright.value()/100,
                                 self.slider_con.value()/100)
+            if self.btn_mono.isChecked():
+                img = img.convert("L").point(lambda x: 255 if x > 128 else 0, "1").convert("RGB")
             doc.close()
             qpix = pil_to_qpixmap(img).scaled(
                 self.preview_aj.width()-10, self.preview_aj.height()-10,
@@ -799,6 +818,8 @@ class MainWindow(QWidget):
             img  = enhance_pil(fitz_pixmap_to_pil(pix),
                                 self.slider_bright.value()/100,
                                 self.slider_con.value()/100)
+            if self.btn_mono.isChecked():
+                img = img.convert("L").point(lambda x: 255 if x > 128 else 0, "1").convert("RGB")
             doc.close()
             qpix = pil_to_qpixmap(img).scaled(
                 self.preview_aj.width()-10, self.preview_aj.height()-10,
@@ -816,9 +837,13 @@ class MainWindow(QWidget):
         if not out: return
         b = self.slider_bright.value() / 100
         c = self.slider_con.value()    / 100
+        mono = self.btn_mono.isChecked()
         self.progress_aj.setValue(0)
-        self.lbl_estado_aj.setText(f"Aplicando brillo={b:.2f}  contraste={c:.2f} — espere...")
-        self.adjust_worker = AdjustWorker(self.archivo_pdf, out, b, c)
+        if mono:
+            self.lbl_estado_aj.setText(f"Aplicando brillo={b:.2f}  contraste={c:.2f} y Monocromo — espere...")
+        else:
+            self.lbl_estado_aj.setText(f"Aplicando brillo={b:.2f}  contraste={c:.2f} — espere...")
+        self.adjust_worker = AdjustWorker(self.archivo_pdf, out, b, c, monochrome=mono)
         self.adjust_thread = QThread()
         self.adjust_worker.moveToThread(self.adjust_thread)
         self.adjust_worker.progreso.connect(self.progress_aj.setValue)
