@@ -11,7 +11,7 @@ from PyQt5.QtGui import QPixmap, QImage
 # ══════════════════════════════════════════════
 #  ESTILO
 # ══════════════════════════════════════════════
-STYLE = """
+STYLE_LIGHT = """
 QWidget {
     background-color: #F8F9FB;
     color: #1E2130;
@@ -105,6 +105,103 @@ QLabel#lbl_pagina {
 }
 QLabel#lbl_estado { font-size: 9pt; color: #6B7799; padding: 2px 0; }
 """
+
+STYLE_DARK = """
+QWidget {
+    background-color: #111827;
+    color: #F9FAFB;
+    font-family: 'Segoe UI', Arial;
+    font-size: 10.5pt;
+}
+QScrollArea { border: none; background: transparent; }
+QScrollArea > QWidget > QWidget { background: transparent; }
+QTabWidget::pane {
+    border: 1.5px solid #374151;
+    border-radius: 10px;
+    background: #1F2937;
+    top: -1px;
+}
+QTabBar::tab {
+    background: #374151; color: #D1D5DB;
+    border-radius: 8px 8px 0 0;
+    padding: 10px 28px; font-weight: 600; font-size: 10pt; margin-right: 4px;
+}
+QTabBar::tab:selected { background: #3B82F6; color: #FFFFFF; }
+QGroupBox {
+    border: 1.5px solid #374151; border-radius: 10px;
+    margin-top: 16px; padding: 12px 10px 10px 10px; background: #1F2937;
+}
+QGroupBox::title {
+    subcontrol-origin: margin; left: 14px; top: 0px;
+    color: #9CA3AF; font-weight: 700; font-size: 9pt;
+    text-transform: uppercase; letter-spacing: 1px;
+}
+QPushButton {
+    background-color: #3B82F6; color: #FFFFFF; border: none;
+    border-radius: 8px; padding: 9px 20px; font-weight: 600;
+    font-size: 10pt; min-width: 110px;
+}
+QPushButton:hover   { background-color: #2563EB; }
+QPushButton:pressed { background-color: #1D4ED8; }
+QPushButton:disabled { background-color: #4B5563; color: #9CA3AF; }
+QPushButton#btn_sec {
+    background-color: #374151; color: #60A5FA; border: 1.5px solid #4B5563;
+}
+QPushButton#btn_sec:hover { background-color: #4B5563; }
+QPushButton#btn_nav {
+    background-color: #374151; color: #60A5FA; border: 1.5px solid #4B5563;
+    min-width: 36px; max-width: 36px; padding: 6px 0px;
+    font-size: 13pt; font-weight: 700;
+}
+QPushButton#btn_nav:hover { background-color: #4B5563; }
+QPushButton#btn_toggle_off {
+    background-color: #78350F; color: #FCD34D; border: 1.5px solid #D97706;
+}
+QPushButton#btn_toggle_on {
+    background-color: #064E3B; color: #A7F3D0; border: 1.5px solid #059669;
+}
+QPushButton#btn_mono {
+    background-color: #374151; color: #FFFFFF; border: none;
+    border-radius: 8px; padding: 9px 14px; font-weight: 700;
+    font-size: 10pt; min-width: 0px;
+}
+QPushButton#btn_mono:hover   { background-color: #4B5563; }
+QPushButton#btn_mono:pressed { background-color: #1F2937; }
+QPushButton#btn_mono:checked {
+    background-color: #059669; color: #FFFFFF;
+}
+QPushButton#btn_mono:checked:hover {
+    background-color: #047857;
+}
+QProgressBar {
+    border: none; border-radius: 6px; background: #374151;
+    height: 14px; text-align: center; font-size: 8.5pt; color: #9CA3AF;
+}
+QProgressBar::chunk {
+    border-radius: 6px;
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #3B82F6,stop:1 #8B5CF6);
+}
+QSlider::groove:horizontal { height: 6px; background: #374151; border-radius: 3px; }
+QSlider::handle:horizontal {
+    background: #3B82F6; border: 2px solid #FFFFFF;
+    width: 18px; height: 18px; margin: -6px 0; border-radius: 9px;
+}
+QSlider::sub-page:horizontal { background: #3B82F6; border-radius: 3px; }
+QSpinBox {
+    border: 1.5px solid #4B5563; border-radius: 7px;
+    padding: 5px 8px; background: #1F2937; color: #F9FAFB; min-width: 65px; font-size: 10.5pt;
+}
+QFrame#sep { background: #374151; max-height: 1px; }
+QLabel#lbl_titulo { font-size: 16pt; font-weight: 700; color: #F9FAFB; }
+QLabel#lbl_sub    { font-size: 9.5pt; color: #9CA3AF; }
+QLabel#lbl_pagina {
+    font-size: 10pt; font-weight: 600; color: #60A5FA;
+    background: #374151; border-radius: 6px; padding: 4px 12px;
+}
+QLabel#lbl_estado { font-size: 9pt; color: #9CA3AF; padding: 2px 0; }
+"""
+
+STYLE = STYLE_LIGHT
 
 # ══════════════════════════════════════════════
 #  HELPERS
@@ -370,15 +467,36 @@ class MainWindow(QWidget):
         self.overlay = DropOverlay(self)
         self._build_ui()
 
+    def _toggle_theme(self):
+        is_dark = self.btn_theme.text() == "☀️ Modo Claro"
+        if is_dark:
+            self.btn_theme.setText("🌙 Modo Oscuro")
+            QApplication.instance().setStyleSheet(STYLE_LIGHT)
+        else:
+            self.btn_theme.setText("☀️ Modo Claro")
+            QApplication.instance().setStyleSheet(STYLE_DARK)
+
     def _build_ui(self):
         root = QVBoxLayout(self)
         root.setContentsMargins(22, 18, 22, 18)
         root.setSpacing(14)
 
+        header_layout = QHBoxLayout()
+        text_layout = QVBoxLayout()
+
         t = QLabel("PDF — Recortar y Ajustar Brillo"); t.setObjectName("lbl_titulo")
         s = QLabel("Arrastre un PDF a esta ventana, o use el botón 'Abrir PDF' en cada pestaña")
         s.setObjectName("lbl_sub")
-        root.addWidget(t); root.addWidget(s)
+        text_layout.addWidget(t); text_layout.addWidget(s)
+        header_layout.addLayout(text_layout)
+        header_layout.addStretch()
+
+        self.btn_theme = QPushButton("🌙 Modo Oscuro")
+        self.btn_theme.setObjectName("btn_sec")
+        self.btn_theme.setFixedWidth(140)
+        self.btn_theme.clicked.connect(self._toggle_theme)
+        header_layout.addWidget(self.btn_theme)
+        root.addLayout(header_layout)
 
         sep = QFrame(); sep.setObjectName("sep"); sep.setFrameShape(QFrame.HLine)
         root.addWidget(sep)
