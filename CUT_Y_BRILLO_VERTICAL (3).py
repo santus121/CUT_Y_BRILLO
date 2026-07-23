@@ -677,6 +677,12 @@ class MainWindow(QWidget):
         self.btn_mejorar.setCheckable(True)
         self.btn_mejorar.clicked.connect(self._toggle_mejorar)
         gl2.addWidget(self.btn_mejorar)
+
+        self.btn_reset_corte = QPushButton("🎯  Centrar Línea de Corte")
+        self.btn_reset_corte.setObjectName("btn_sec")
+        self.btn_reset_corte.clicked.connect(self._reset_corte_linea)
+        gl2.addWidget(self.btn_reset_corte)
+
         lay.addWidget(g2)
 
         # ── Navegación de páginas (recorte) ──
@@ -736,6 +742,10 @@ class MainWindow(QWidget):
     def _sel_rec(self):
         f, _ = QFileDialog.getOpenFileName(self, "Abrir PDF", "", "PDF (*.pdf)")
         if f: self.cargar_pdf(f)
+
+    def _reset_corte_linea(self):
+        self.preview_rec.crop_pct = 0.5
+        self._preview_rec_auto()
 
     def _toggle_mejorar(self):
         on = self.btn_mejorar.isChecked()
