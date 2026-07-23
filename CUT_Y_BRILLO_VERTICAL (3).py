@@ -252,11 +252,12 @@ class CropWorker(QObject):
     terminado = pyqtSignal(str)
     error     = pyqtSignal(str)
 
-    def __init__(self, entrada, salida, modo, p_ini, p_fin, enhance=False):
+    def __init__(self, entrada, salida, modo, p_ini, p_fin, enhance=False, crop_pct=0.5):
         super().__init__()
         self.entrada = entrada; self.salida = salida
         self.modo = modo; self.p_ini = p_ini; self.p_fin = p_fin
         self.enhance = enhance
+        self.crop_pct = crop_pct
 
     def run(self):
         try:
@@ -275,11 +276,11 @@ class CropWorker(QObject):
                 page = doc_in.load_page(i); rect = page.rect
                 if ini <= i < fin:
                     if self.modo == "horizontal":
-                        m = rect.height / 2
+                        m = rect.height * self.crop_pct
                         partes = [fitz.Rect(rect.x0,rect.y0,rect.x1,rect.y0+m),
                                   fitz.Rect(rect.x0,rect.y0+m,rect.x1,rect.y1)]
                     else:
-                        m = rect.width / 2
+                        m = rect.width * self.crop_pct
                         partes = [fitz.Rect(rect.x0,rect.y0,rect.x0+m,rect.y1),
                                   fitz.Rect(rect.x0+m,rect.y0,rect.x1,rect.y1)]
                     for p in partes:
@@ -449,6 +450,83 @@ class MonoWorker(QObject):
             self.terminado.emit()
         except Exception as e:
             self.error.emit(str(e))
+
+# ══════════════════════════════════════════════
+#  CROP PREVIEW LABEL (DRAGGABLE LINE)
+# ══════════════════════════════════════════════
+class CropPreviewLabel(QLabel):
+    cropPctChanged = pyqtSignal(float)
+
+    def __init__(self, text="", parent=None):
+        super().__init__(text, parent)
+        self.crop_pct = 0.5
+        self.mode = "vertical"
+        self._dragging = False
+        self.setMouseTracking(True)
+
+    def mousePressEvent(self, e):
+        if e.button() == Qt.LeftButton:
+            pos = e.pos()
+            near = False
+            if self.mode == "vertical":
+                x_line = int(self.width() * self.crop_pct)
+                if abs(pos.x() - x_line) < 15:
+                    near = True
+            else:
+                y_line = int(self.height() * self.crop_pct)
+                if abs(pos.y() - y_line) < 15:
+                    near = True
+
+            if near:
+                self._dragging = True
+                self._update_drag(e.pos())
+                e.accept()
+                return
+        super().mousePressEvent(e)
+
+    def mouseMoveEvent(self, e):
+        pos = e.pos()
+        if self._dragging:
+            self._update_drag(pos)
+            e.accept()
+            return
+
+        near = False
+        if self.mode == "vertical":
+            x_line = int(self.width() * self.crop_pct)
+            if abs(pos.x() - x_line) < 15:
+                near = True
+        else:
+            y_line = int(self.height() * self.crop_pct)
+            if abs(pos.y() - y_line) < 15:
+                near = True
+
+        if near:
+            if self.mode == "vertical":
+                self.setCursor(Qt.SplitHCursor)
+            else:
+                self.setCursor(Qt.SplitVCursor)
+        else:
+            self.setCursor(Qt.ArrowCursor)
+
+        super().mouseMoveEvent(e)
+
+    def mouseReleaseEvent(self, e):
+        if e.button() == Qt.LeftButton and self._dragging:
+            self._dragging = False
+            self.setCursor(Qt.ArrowCursor)
+            e.accept()
+            return
+        super().mouseReleaseEvent(e)
+
+    def _update_drag(self, pos):
+        if self.mode == "vertical":
+            pct = pos.x() / max(1, self.width())
+        else:
+            pct = pos.y() / max(1, self.height())
+        pct = max(0.05, min(0.95, pct))
+        self.crop_pct = pct
+        self.cropPctChanged.emit(pct)
 
 # ══════════════════════════════════════════════
 #  PANNING SCROLL AREA
@@ -643,12 +721,13 @@ class MainWindow(QWidget):
 
         # ── Panel derecho (vista previa grande) ──
         g4 = QGroupBox("Vista previa"); gl4 = QVBoxLayout(g4)
-        self.preview_rec = QLabel("Abra un PDF y presione 'Ver previsualización'")
+        self.preview_rec = CropPreviewLabel("Abra un PDF y presione 'Ver previsualización'")
         self.preview_rec.setAlignment(Qt.AlignCenter)
         self.preview_rec.setMinimumHeight(600)
         self.preview_rec.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         self.preview_rec.setStyleSheet(
             "border:1.5px dashed #C5CEE8;border-radius:8px;color:#9CA3AF;background:#FAFBFD;")
+        self.preview_rec.cropPctChanged.connect(lambda pct: self._draw_crop_preview())
         gl4.addWidget(self.preview_rec)
         main_h.addWidget(g4, stretch=1)
 
@@ -719,6 +798,7 @@ class MainWindow(QWidget):
             painter.setRenderHint(QPainter.Antialiasing)
 
             modo = "vertical" if self.radio_vert.isChecked() else "horizontal"
+            self.preview_rec.mode = modo
             iw, ih = qpix.width(), qpix.height()
 
             # Línea roja semitransparente gruesa
@@ -728,7 +808,7 @@ class MainWindow(QWidget):
             painter.setPen(pen)
 
             if modo == "vertical":
-                x = iw // 2
+                x = int(iw * self.preview_rec.crop_pct)
                 painter.drawLine(x, 0, x, ih)
                 # Flechas indicadoras
                 painter.setPen(QPen(QColor(220, 40, 40, 200)))
@@ -744,7 +824,7 @@ class MainWindow(QWidget):
                 painter.fillRect(QRect(x-52, 10, 104, 28), QColor(220, 40, 40, 220))
                 painter.drawText(QRect(x-52, 10, 104, 28), Qt.AlignCenter, "✂ Corte V")
             else:
-                y = ih // 2
+                y = int(ih * self.preview_rec.crop_pct)
                 painter.drawLine(0, y, iw, y)
                 painter.setFont(QFont("Segoe UI", 9, QFont.Bold))
                 painter.setPen(QColor(255, 255, 255))
@@ -775,7 +855,8 @@ class MainWindow(QWidget):
         self.progress_rec.setValue(0)
         self.lbl_estado_rec.setText("Procesando recorte, por favor espere...")
         self.crop_worker = CropWorker(self.archivo_pdf, out, modo, ini, fin,
-                                      enhance=self.btn_mejorar.isChecked())
+                                      enhance=self.btn_mejorar.isChecked(),
+                                      crop_pct=self.preview_rec.crop_pct)
         self.crop_thread = QThread()
         self.crop_worker.moveToThread(self.crop_thread)
         self.crop_worker.progreso.connect(self.progress_rec.setValue)
