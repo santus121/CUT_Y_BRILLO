@@ -1035,7 +1035,7 @@ class LoginDialog(QWidget):
         else:
             self.intentos += 1
             self.campo.clear()
-            restantes = 5 - self.intentos
+            restantes = 7 - self.intentos
             if restantes <= 0:
                 QMessageBox.critical(self, "Acceso bloqueado",
                     "Demasiados intentos fallidos.\nLa aplicación se cerrará.")
