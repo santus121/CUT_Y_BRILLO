@@ -11,7 +11,7 @@ from PyQt5.QtGui import QPixmap, QImage
 # ══════════════════════════════════════════════
 #  ESTILO
 # ══════════════════════════════════════════════
-STYLE = """
+STYLE_LIGHT = """
 QWidget {
     background-color: #F8F9FB;
     color: #1E2130;
@@ -65,13 +65,19 @@ QPushButton#btn_toggle_off {
 QPushButton#btn_toggle_on {
     background-color: #D1FAE5; color: #065F46; border: 1.5px solid #6EE7B7;
 }
-QPushButton#btn_mono {
+QPushButton#btn_mono, QPushButton#btn_gray {
     background-color: #1F2937; color: #FFFFFF; border: none;
     border-radius: 8px; padding: 9px 14px; font-weight: 700;
     font-size: 10pt; min-width: 0px;
 }
-QPushButton#btn_mono:hover   { background-color: #111827; }
-QPushButton#btn_mono:pressed { background-color: #030712; }
+QPushButton#btn_mono:hover, QPushButton#btn_gray:hover   { background-color: #111827; }
+QPushButton#btn_mono:pressed, QPushButton#btn_gray:pressed { background-color: #030712; }
+QPushButton#btn_mono:checked, QPushButton#btn_gray:checked {
+    background-color: #059669; color: #FFFFFF;
+}
+QPushButton#btn_mono:checked:hover, QPushButton#btn_gray:checked:hover {
+    background-color: #047857;
+}
 QProgressBar {
     border: none; border-radius: 6px; background: #E8ECF5;
     height: 14px; text-align: center; font-size: 8.5pt; color: #6B7799;
@@ -99,6 +105,103 @@ QLabel#lbl_pagina {
 }
 QLabel#lbl_estado { font-size: 9pt; color: #6B7799; padding: 2px 0; }
 """
+
+STYLE_DARK = """
+QWidget {
+    background-color: #111827;
+    color: #F9FAFB;
+    font-family: 'Segoe UI', Arial;
+    font-size: 10.5pt;
+}
+QScrollArea { border: none; background: transparent; }
+QScrollArea > QWidget > QWidget { background: transparent; }
+QTabWidget::pane {
+    border: 1.5px solid #374151;
+    border-radius: 10px;
+    background: #1F2937;
+    top: -1px;
+}
+QTabBar::tab {
+    background: #374151; color: #D1D5DB;
+    border-radius: 8px 8px 0 0;
+    padding: 10px 28px; font-weight: 600; font-size: 10pt; margin-right: 4px;
+}
+QTabBar::tab:selected { background: #3B82F6; color: #FFFFFF; }
+QGroupBox {
+    border: 1.5px solid #374151; border-radius: 10px;
+    margin-top: 16px; padding: 12px 10px 10px 10px; background: #1F2937;
+}
+QGroupBox::title {
+    subcontrol-origin: margin; left: 14px; top: 0px;
+    color: #9CA3AF; font-weight: 700; font-size: 9pt;
+    text-transform: uppercase; letter-spacing: 1px;
+}
+QPushButton {
+    background-color: #3B82F6; color: #FFFFFF; border: none;
+    border-radius: 8px; padding: 9px 20px; font-weight: 600;
+    font-size: 10pt; min-width: 110px;
+}
+QPushButton:hover   { background-color: #2563EB; }
+QPushButton:pressed { background-color: #1D4ED8; }
+QPushButton:disabled { background-color: #4B5563; color: #9CA3AF; }
+QPushButton#btn_sec {
+    background-color: #374151; color: #60A5FA; border: 1.5px solid #4B5563;
+}
+QPushButton#btn_sec:hover { background-color: #4B5563; }
+QPushButton#btn_nav {
+    background-color: #374151; color: #60A5FA; border: 1.5px solid #4B5563;
+    min-width: 36px; max-width: 36px; padding: 6px 0px;
+    font-size: 13pt; font-weight: 700;
+}
+QPushButton#btn_nav:hover { background-color: #4B5563; }
+QPushButton#btn_toggle_off {
+    background-color: #78350F; color: #FCD34D; border: 1.5px solid #D97706;
+}
+QPushButton#btn_toggle_on {
+    background-color: #064E3B; color: #A7F3D0; border: 1.5px solid #059669;
+}
+QPushButton#btn_mono, QPushButton#btn_gray {
+    background-color: #374151; color: #FFFFFF; border: none;
+    border-radius: 8px; padding: 9px 14px; font-weight: 700;
+    font-size: 10pt; min-width: 0px;
+}
+QPushButton#btn_mono:hover, QPushButton#btn_gray:hover   { background-color: #4B5563; }
+QPushButton#btn_mono:pressed, QPushButton#btn_gray:pressed { background-color: #1F2937; }
+QPushButton#btn_mono:checked, QPushButton#btn_gray:checked {
+    background-color: #059669; color: #FFFFFF;
+}
+QPushButton#btn_mono:checked:hover, QPushButton#btn_gray:checked:hover {
+    background-color: #047857;
+}
+QProgressBar {
+    border: none; border-radius: 6px; background: #374151;
+    height: 14px; text-align: center; font-size: 8.5pt; color: #9CA3AF;
+}
+QProgressBar::chunk {
+    border-radius: 6px;
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #3B82F6,stop:1 #8B5CF6);
+}
+QSlider::groove:horizontal { height: 6px; background: #374151; border-radius: 3px; }
+QSlider::handle:horizontal {
+    background: #3B82F6; border: 2px solid #FFFFFF;
+    width: 18px; height: 18px; margin: -6px 0; border-radius: 9px;
+}
+QSlider::sub-page:horizontal { background: #3B82F6; border-radius: 3px; }
+QSpinBox {
+    border: 1.5px solid #4B5563; border-radius: 7px;
+    padding: 5px 8px; background: #1F2937; color: #F9FAFB; min-width: 65px; font-size: 10.5pt;
+}
+QFrame#sep { background: #374151; max-height: 1px; }
+QLabel#lbl_titulo { font-size: 16pt; font-weight: 700; color: #F9FAFB; }
+QLabel#lbl_sub    { font-size: 9.5pt; color: #9CA3AF; }
+QLabel#lbl_pagina {
+    font-size: 10pt; font-weight: 600; color: #60A5FA;
+    background: #374151; border-radius: 6px; padding: 4px 12px;
+}
+QLabel#lbl_estado { font-size: 9pt; color: #9CA3AF; padding: 2px 0; }
+"""
+
+STYLE = STYLE_LIGHT
 
 # ══════════════════════════════════════════════
 #  HELPERS
@@ -149,11 +252,12 @@ class CropWorker(QObject):
     terminado = pyqtSignal(str)
     error     = pyqtSignal(str)
 
-    def __init__(self, entrada, salida, modo, p_ini, p_fin, enhance=False):
+    def __init__(self, entrada, salida, modo, p_ini, p_fin, enhance=False, crop_pct=0.5):
         super().__init__()
         self.entrada = entrada; self.salida = salida
         self.modo = modo; self.p_ini = p_ini; self.p_fin = p_fin
         self.enhance = enhance
+        self.crop_pct = crop_pct
 
     def run(self):
         try:
@@ -172,11 +276,11 @@ class CropWorker(QObject):
                 page = doc_in.load_page(i); rect = page.rect
                 if ini <= i < fin:
                     if self.modo == "horizontal":
-                        m = rect.height / 2
+                        m = rect.height * self.crop_pct
                         partes = [fitz.Rect(rect.x0,rect.y0,rect.x1,rect.y0+m),
                                   fitz.Rect(rect.x0,rect.y0+m,rect.x1,rect.y1)]
                     else:
-                        m = rect.width / 2
+                        m = rect.width * self.crop_pct
                         partes = [fitz.Rect(rect.x0,rect.y0,rect.x0+m,rect.y1),
                                   fitz.Rect(rect.x0+m,rect.y0,rect.x1,rect.y1)]
                     for p in partes:
@@ -198,10 +302,12 @@ class AdjustWorker(QObject):
     terminado = pyqtSignal(str)
     error     = pyqtSignal(str)
 
-    def __init__(self, entrada, salida, brightness=1.0, contrast=1.0):
+    def __init__(self, entrada, salida, brightness=1.0, contrast=1.0, monochrome=False, grayscale=False):
         super().__init__()
         self.entrada = entrada; self.salida = salida
         self.brightness = brightness; self.contrast = contrast
+        self.monochrome = monochrome
+        self.grayscale = grayscale
 
     def run(self):
         try:
@@ -214,6 +320,10 @@ class AdjustWorker(QObject):
                 page = doc_in.load_page(i)
                 pix  = page.get_pixmap(matrix=fitz.Matrix(2,2), alpha=False)
                 img  = enhance_pil(fitz_pixmap_to_pil(pix), self.brightness, self.contrast)
+                if self.monochrome:
+                    img = img.convert("L").point(lambda x: 255 if x > 128 else 0, "1").convert("RGB")
+                elif self.grayscale:
+                    img = img.convert("L").convert("RGB")
                 buf  = io.BytesIO(); img.save(buf, format="PNG")
                 rect = page.rect
                 n    = doc_out.new_page(width=rect.width, height=rect.height)
@@ -342,6 +452,125 @@ class MonoWorker(QObject):
             self.error.emit(str(e))
 
 # ══════════════════════════════════════════════
+#  CROP PREVIEW LABEL (DRAGGABLE LINE)
+# ══════════════════════════════════════════════
+class CropPreviewLabel(QLabel):
+    cropPctChanged = pyqtSignal(float)
+
+    def __init__(self, text="", parent=None):
+        super().__init__(text, parent)
+        self.crop_pct = 0.5
+        self.mode = "vertical"
+        self._dragging = False
+        self.setMouseTracking(True)
+
+    def mousePressEvent(self, e):
+        if e.button() == Qt.LeftButton:
+            pos = e.pos()
+            near = False
+            if self.mode == "vertical":
+                x_line = int(self.width() * self.crop_pct)
+                if abs(pos.x() - x_line) < 15:
+                    near = True
+            else:
+                y_line = int(self.height() * self.crop_pct)
+                if abs(pos.y() - y_line) < 15:
+                    near = True
+
+            if near:
+                self._dragging = True
+                self._update_drag(e.pos())
+                e.accept()
+                return
+        super().mousePressEvent(e)
+
+    def mouseMoveEvent(self, e):
+        pos = e.pos()
+        if self._dragging:
+            self._update_drag(pos)
+            e.accept()
+            return
+
+        near = False
+        if self.mode == "vertical":
+            x_line = int(self.width() * self.crop_pct)
+            if abs(pos.x() - x_line) < 15:
+                near = True
+        else:
+            y_line = int(self.height() * self.crop_pct)
+            if abs(pos.y() - y_line) < 15:
+                near = True
+
+        if near:
+            if self.mode == "vertical":
+                self.setCursor(Qt.SplitHCursor)
+            else:
+                self.setCursor(Qt.SplitVCursor)
+        else:
+            self.setCursor(Qt.ArrowCursor)
+
+        super().mouseMoveEvent(e)
+
+    def mouseReleaseEvent(self, e):
+        if e.button() == Qt.LeftButton and self._dragging:
+            self._dragging = False
+            self.setCursor(Qt.ArrowCursor)
+            e.accept()
+            return
+        super().mouseReleaseEvent(e)
+
+    def _update_drag(self, pos):
+        if self.mode == "vertical":
+            pct = pos.x() / max(1, self.width())
+        else:
+            pct = pos.y() / max(1, self.height())
+        pct = max(0.05, min(0.95, pct))
+        self.crop_pct = pct
+        self.cropPctChanged.emit(pct)
+
+# ══════════════════════════════════════════════
+#  PANNING SCROLL AREA
+# ══════════════════════════════════════════════
+class PanningScrollArea(QScrollArea):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setWidgetResizable(True)
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        self.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        self.setCursor(Qt.OpenHandCursor)
+        self._dragging = False
+        self._last_mouse_pos = QPoint()
+
+    def mousePressEvent(self, e):
+        if e.button() == Qt.LeftButton:
+            self._dragging = True
+            self._last_mouse_pos = e.pos()
+            self.setCursor(Qt.ClosedHandCursor)
+            e.accept()
+        else:
+            super().mousePressEvent(e)
+
+    def mouseMoveEvent(self, e):
+        if self._dragging:
+            delta = e.pos() - self._last_mouse_pos
+            self._last_mouse_pos = e.pos()
+            h_bar = self.horizontalScrollBar()
+            v_bar = self.verticalScrollBar()
+            h_bar.setValue(h_bar.value() - delta.x())
+            v_bar.setValue(v_bar.value() - delta.y())
+            e.accept()
+        else:
+            super().mouseMoveEvent(e)
+
+    def mouseReleaseEvent(self, e):
+        if e.button() == Qt.LeftButton:
+            self._dragging = False
+            self.setCursor(Qt.OpenHandCursor)
+            e.accept()
+        else:
+            super().mouseReleaseEvent(e)
+
+# ══════════════════════════════════════════════
 #  VENTANA PRINCIPAL
 # ══════════════════════════════════════════════
 class MainWindow(QWidget):
@@ -361,15 +590,36 @@ class MainWindow(QWidget):
         self.overlay = DropOverlay(self)
         self._build_ui()
 
+    def _toggle_theme(self):
+        is_dark = self.btn_theme.text() == "☀️ Modo Claro"
+        if is_dark:
+            self.btn_theme.setText("🌙 Modo Oscuro")
+            QApplication.instance().setStyleSheet(STYLE_LIGHT)
+        else:
+            self.btn_theme.setText("☀️ Modo Claro")
+            QApplication.instance().setStyleSheet(STYLE_DARK)
+
     def _build_ui(self):
         root = QVBoxLayout(self)
         root.setContentsMargins(22, 18, 22, 18)
         root.setSpacing(14)
 
+        header_layout = QHBoxLayout()
+        text_layout = QVBoxLayout()
+
         t = QLabel("PDF — Recortar y Ajustar Brillo"); t.setObjectName("lbl_titulo")
         s = QLabel("Arrastre un PDF a esta ventana, o use el botón 'Abrir PDF' en cada pestaña")
         s.setObjectName("lbl_sub")
-        root.addWidget(t); root.addWidget(s)
+        text_layout.addWidget(t); text_layout.addWidget(s)
+        header_layout.addLayout(text_layout)
+        header_layout.addStretch()
+
+        self.btn_theme = QPushButton("🌙 Modo Oscuro")
+        self.btn_theme.setObjectName("btn_sec")
+        self.btn_theme.setFixedWidth(140)
+        self.btn_theme.clicked.connect(self._toggle_theme)
+        header_layout.addWidget(self.btn_theme)
+        root.addLayout(header_layout)
 
         sep = QFrame(); sep.setObjectName("sep"); sep.setFrameShape(QFrame.HLine)
         root.addWidget(sep)
@@ -427,6 +677,12 @@ class MainWindow(QWidget):
         self.btn_mejorar.setCheckable(True)
         self.btn_mejorar.clicked.connect(self._toggle_mejorar)
         gl2.addWidget(self.btn_mejorar)
+
+        self.btn_reset_corte = QPushButton("🎯  Centrar Línea de Corte")
+        self.btn_reset_corte.setObjectName("btn_sec")
+        self.btn_reset_corte.clicked.connect(self._reset_corte_linea)
+        gl2.addWidget(self.btn_reset_corte)
+
         lay.addWidget(g2)
 
         # ── Navegación de páginas (recorte) ──
@@ -471,12 +727,13 @@ class MainWindow(QWidget):
 
         # ── Panel derecho (vista previa grande) ──
         g4 = QGroupBox("Vista previa"); gl4 = QVBoxLayout(g4)
-        self.preview_rec = QLabel("Abra un PDF y presione 'Ver previsualización'")
+        self.preview_rec = CropPreviewLabel("Abra un PDF y presione 'Ver previsualización'")
         self.preview_rec.setAlignment(Qt.AlignCenter)
         self.preview_rec.setMinimumHeight(600)
         self.preview_rec.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         self.preview_rec.setStyleSheet(
             "border:1.5px dashed #C5CEE8;border-radius:8px;color:#9CA3AF;background:#FAFBFD;")
+        self.preview_rec.cropPctChanged.connect(lambda pct: self._draw_crop_preview())
         gl4.addWidget(self.preview_rec)
         main_h.addWidget(g4, stretch=1)
 
@@ -485,6 +742,10 @@ class MainWindow(QWidget):
     def _sel_rec(self):
         f, _ = QFileDialog.getOpenFileName(self, "Abrir PDF", "", "PDF (*.pdf)")
         if f: self.cargar_pdf(f)
+
+    def _reset_corte_linea(self):
+        self.preview_rec.crop_pct = 0.5
+        self._preview_rec_auto()
 
     def _toggle_mejorar(self):
         on = self.btn_mejorar.isChecked()
@@ -547,6 +808,7 @@ class MainWindow(QWidget):
             painter.setRenderHint(QPainter.Antialiasing)
 
             modo = "vertical" if self.radio_vert.isChecked() else "horizontal"
+            self.preview_rec.mode = modo
             iw, ih = qpix.width(), qpix.height()
 
             # Línea roja semitransparente gruesa
@@ -556,7 +818,7 @@ class MainWindow(QWidget):
             painter.setPen(pen)
 
             if modo == "vertical":
-                x = iw // 2
+                x = int(iw * self.preview_rec.crop_pct)
                 painter.drawLine(x, 0, x, ih)
                 # Flechas indicadoras
                 painter.setPen(QPen(QColor(220, 40, 40, 200)))
@@ -572,7 +834,7 @@ class MainWindow(QWidget):
                 painter.fillRect(QRect(x-52, 10, 104, 28), QColor(220, 40, 40, 220))
                 painter.drawText(QRect(x-52, 10, 104, 28), Qt.AlignCenter, "✂ Corte V")
             else:
-                y = ih // 2
+                y = int(ih * self.preview_rec.crop_pct)
                 painter.drawLine(0, y, iw, y)
                 painter.setFont(QFont("Segoe UI", 9, QFont.Bold))
                 painter.setPen(QColor(255, 255, 255))
@@ -603,7 +865,8 @@ class MainWindow(QWidget):
         self.progress_rec.setValue(0)
         self.lbl_estado_rec.setText("Procesando recorte, por favor espere...")
         self.crop_worker = CropWorker(self.archivo_pdf, out, modo, ini, fin,
-                                      enhance=self.btn_mejorar.isChecked())
+                                      enhance=self.btn_mejorar.isChecked(),
+                                      crop_pct=self.preview_rec.crop_pct)
         self.crop_thread = QThread()
         self.crop_worker.moveToThread(self.crop_thread)
         self.crop_worker.progreso.connect(self.progress_rec.setValue)
@@ -687,11 +950,21 @@ class MainWindow(QWidget):
         gl2.addWidget(sep)
         self.btn_mono = QPushButton("⬛  Convertir a Monocromo (negro puro)")
         self.btn_mono.setObjectName("btn_mono")
+        self.btn_mono.setCheckable(True)
         self.btn_mono.setToolTip(
-            "Convierte TODAS las páginas a negro puro (sin grises).\n"
-            "Se guardará un nuevo PDF al seleccionar destino.")
-        self.btn_mono.clicked.connect(self._guardar_mono)
+            "Activa la visualización en Monocromo (negro puro).\n"
+            "Podrá seguir manipulando el brillo/contraste y guardar con 'Guardar PDF ajustado'.")
+        self.btn_mono.clicked.connect(self._toggle_mono)
         gl2.addWidget(self.btn_mono)
+
+        self.btn_gray = QPushButton("🔘  Convertir a Escala de Grises")
+        self.btn_gray.setObjectName("btn_gray")
+        self.btn_gray.setCheckable(True)
+        self.btn_gray.setToolTip(
+            "Activa la visualización en Escala de Grises.\n"
+            "Podrá seguir manipulando el brillo/contraste y guardar con 'Guardar PDF ajustado'.")
+        self.btn_gray.clicked.connect(self._toggle_gray)
+        gl2.addWidget(self.btn_gray)
 
         lay.addWidget(g2)
 
@@ -737,13 +1010,39 @@ class MainWindow(QWidget):
 
         # ── Panel derecho (vista previa grande) ──
         g4 = QGroupBox("Vista previa"); gl4 = QVBoxLayout(g4)
+
+        # Barra de Zoom
+        zoom_lay = QHBoxLayout()
+        self.lbl_zoom_title = QLabel("🔍 Zoom:")
+        self.lbl_zoom_title.setFixedWidth(50)
+        self.slider_zoom = QSlider(Qt.Horizontal)
+        self.slider_zoom.setMinimum(25)
+        self.slider_zoom.setMaximum(400)
+        self.slider_zoom.setValue(100)
+        self.lbl_zoom_val = QLabel("100%")
+        self.lbl_zoom_val.setFixedWidth(45)
+        self.lbl_zoom_val.setAlignment(Qt.AlignCenter)
+        self.slider_zoom.valueChanged.connect(self._on_zoom_changed)
+
+        zoom_lay.addWidget(self.lbl_zoom_title)
+        zoom_lay.addWidget(self.slider_zoom)
+        zoom_lay.addWidget(self.lbl_zoom_val)
+        gl4.addLayout(zoom_lay)
+
+        self.preview_scroll = PanningScrollArea()
+        self.preview_scroll.setAlignment(Qt.AlignCenter)
+        self.preview_scroll.setMinimumHeight(600)
+        self.preview_scroll.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        self.preview_scroll.setStyleSheet(
+            "border:1.5px dashed #C5CEE8;border-radius:8px;background:#FAFBFD;")
+
         self.preview_aj = QLabel("Abra un PDF, ajuste los valores y presione 'Ver previsualización'")
         self.preview_aj.setAlignment(Qt.AlignCenter)
-        self.preview_aj.setMinimumHeight(600)
-        self.preview_aj.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
-        self.preview_aj.setStyleSheet(
-            "border:1.5px dashed #C5CEE8;border-radius:8px;color:#9CA3AF;background:#FAFBFD;")
-        gl4.addWidget(self.preview_aj)
+        self.preview_aj.setStyleSheet("color:#9CA3AF;background:transparent;")
+        self.preview_aj.setAttribute(Qt.WA_TransparentForMouseEvents, True)
+
+        self.preview_scroll.setWidget(self.preview_aj)
+        gl4.addWidget(self.preview_scroll)
         main_h.addWidget(g4, stretch=1)
 
         return w
@@ -770,6 +1069,44 @@ class MainWindow(QWidget):
         if 1 <= p <= self._aj_total_pag:
             self._aj_pag_actual = p; self._upd_pag(); self._preview_aj()
 
+    def _toggle_mono(self):
+        if self.btn_mono.isChecked():
+            self.btn_mono.setText("🟩  Monocromo (negro puro): ON")
+            if self.btn_gray.isChecked():
+                self.btn_gray.setChecked(False)
+                self.btn_gray.setText("🔘  Convertir a Escala de Grises")
+        else:
+            self.btn_mono.setText("⬛  Convertir a Monocromo (negro puro)")
+        self._preview_aj_auto()
+
+    def _toggle_gray(self):
+        if self.btn_gray.isChecked():
+            self.btn_gray.setText("🟩  Escala de Grises: ON")
+            if self.btn_mono.isChecked():
+                self.btn_mono.setChecked(False)
+                self.btn_mono.setText("⬛  Convertir a Monocromo (negro puro)")
+        else:
+            self.btn_gray.setText("🔘  Convertir a Escala de Grises")
+        self._preview_aj_auto()
+
+    def _on_zoom_changed(self, val):
+        self._update_preview_display()
+
+    def _update_preview_display(self):
+        if not hasattr(self, 'last_img_aj') or self.last_img_aj is None:
+            return
+        zoom = self.slider_zoom.value()
+        self.lbl_zoom_val.setText(f"{zoom}%")
+
+        w = max(10, int(self.last_img_aj.width * (zoom / 100.0)))
+        h = max(10, int(self.last_img_aj.height * (zoom / 100.0)))
+
+        qpix = pil_to_qpixmap(self.last_img_aj).scaled(
+            w, h, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+        self.preview_aj.setPixmap(qpix)
+        self.preview_aj.setFixedSize(w, h)
+        self._upd_pag()
+
     def _preview_aj_auto(self):
         """Previsualiza silenciosamente (sin warning) al mover sliders o al cargar."""
         if not self.archivo_pdf: return
@@ -780,12 +1117,13 @@ class MainWindow(QWidget):
             img  = enhance_pil(fitz_pixmap_to_pil(pix),
                                 self.slider_bright.value()/100,
                                 self.slider_con.value()/100)
+            if self.btn_mono.isChecked():
+                img = img.convert("L").point(lambda x: 255 if x > 128 else 0, "1").convert("RGB")
+            elif self.btn_gray.isChecked():
+                img = img.convert("L").convert("RGB")
             doc.close()
-            qpix = pil_to_qpixmap(img).scaled(
-                self.preview_aj.width()-10, self.preview_aj.height()-10,
-                Qt.KeepAspectRatio, Qt.SmoothTransformation)
-            self.preview_aj.setPixmap(qpix)
-            self._upd_pag()
+            self.last_img_aj = img
+            self._update_preview_display()
         except Exception:
             pass
 
@@ -799,12 +1137,13 @@ class MainWindow(QWidget):
             img  = enhance_pil(fitz_pixmap_to_pil(pix),
                                 self.slider_bright.value()/100,
                                 self.slider_con.value()/100)
+            if self.btn_mono.isChecked():
+                img = img.convert("L").point(lambda x: 255 if x > 128 else 0, "1").convert("RGB")
+            elif self.btn_gray.isChecked():
+                img = img.convert("L").convert("RGB")
             doc.close()
-            qpix = pil_to_qpixmap(img).scaled(
-                self.preview_aj.width()-10, self.preview_aj.height()-10,
-                Qt.KeepAspectRatio, Qt.SmoothTransformation)
-            self.preview_aj.setPixmap(qpix)
-            self._upd_pag()
+            self.last_img_aj = img
+            self._update_preview_display()
         except Exception as e:
             QMessageBox.critical(self, "Error", str(e))
 
@@ -816,9 +1155,16 @@ class MainWindow(QWidget):
         if not out: return
         b = self.slider_bright.value() / 100
         c = self.slider_con.value()    / 100
+        mono = self.btn_mono.isChecked()
+        gray = self.btn_gray.isChecked()
         self.progress_aj.setValue(0)
-        self.lbl_estado_aj.setText(f"Aplicando brillo={b:.2f}  contraste={c:.2f} — espere...")
-        self.adjust_worker = AdjustWorker(self.archivo_pdf, out, b, c)
+        if mono:
+            self.lbl_estado_aj.setText(f"Aplicando brillo={b:.2f}  contraste={c:.2f} y Monocromo — espere...")
+        elif gray:
+            self.lbl_estado_aj.setText(f"Aplicando brillo={b:.2f}  contraste={c:.2f} y Escala de Grises — espere...")
+        else:
+            self.lbl_estado_aj.setText(f"Aplicando brillo={b:.2f}  contraste={c:.2f} — espere...")
+        self.adjust_worker = AdjustWorker(self.archivo_pdf, out, b, c, monochrome=mono, grayscale=gray)
         self.adjust_thread = QThread()
         self.adjust_worker.moveToThread(self.adjust_thread)
         self.adjust_worker.progreso.connect(self.progress_aj.setValue)
